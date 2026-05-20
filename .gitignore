@@ -125,6 +125,9 @@ Pipfile.lock
 
 # dotenv
 .env
+.env.*
+*.key
+*.pem
 
 # virtualenv
 venv/
