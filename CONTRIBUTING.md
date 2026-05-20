@@ -12,7 +12,7 @@ Contribution can take different forms:
 - reporting bugs
 - improving the documentation
 - improving the code examples (notebooks or example in the doc)
-- fixing some reported issues (for example at https://github.com/rte-france/Grid2Op/issues )
+- fixing some reported issues (for example at https://github.com/grid2op/Grid2Op/issues )
 - adding a new functionality to grid2op (or increase its speed)
 - extend grid2op 
 
@@ -42,7 +42,7 @@ does not conflicts with some core ideas of the project.
 
 For larger contributions, you can follow the given :
 
-1. fork the repository located at <https://github.com/rte-france/Grid2Op>
+1. fork the repository located at <https://github.com/grid2op/Grid2Op>
 2. synch your fork with the "latest developement branch of grid2op". For example, if the latest grid2op release
    on pypi is `1.10.3` you need to synch your repo with the branch named `dev_1.10.4` or `dev_1.11.0` (if
    the branch `dev_1.10.4` does not exist). It will be the highest number in the branches `dev_*` on
