@@ -30,6 +30,7 @@ executors:
 
 jobs:
     test_generic:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: medium+
         parallelism: 4
@@ -70,7 +71,9 @@ jobs:
             # - store_artifacts:
             #     path: "/Grid2Op/grid2op/tests/test_Action.py"
             #     destination: coverage_artifacts/
+    
     test_agent:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -96,6 +99,7 @@ jobs:
                    python -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
 
     test_converter:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -121,6 +125,7 @@ jobs:
                    python -m unittest -v test_AgentConverter test_Converter test_BackendConverter
 
     test_runner_epdata_score:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -146,6 +151,7 @@ jobs:
                    python -m unittest -v test_EpisodeData test_runner_kwargs_backend test_Runner test_RunnerFast test_score_idf_2023_assistant test_score_idf_2023_nres test_score_idf_2023 test_score_wcci_2022 test_AlarmScore test_RewardAlertCostScore  test_RewardNewRenewableSourcesUsageScore test_utils test_CompactEpisodeData test_reset_options_runner
 
     test_env_general:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -171,6 +177,7 @@ jobs:
                    python -m unittest -v test_attached_envs test_attached_envs_compat test_l2rpn_idf_2023 test_MultiMix test_timeOutEnvironment test_MaskedEnvironment test_MakeEnv test_multi_steps_env test_simenv_blackout test_get_default_env_kwargs
 
     test_alert_alarm:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -196,6 +203,7 @@ jobs:
                    python -m unittest -v test_AlarmFeature test_alert_gym_compat test_alert_obs_act test_alert_trust_score test_AlertReward
     
     test_issue:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -221,6 +229,7 @@ jobs:
                    python -m unittest -v test_issue_*
 
     gen_coverage:
+        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -247,6 +256,7 @@ jobs:
                 destination: coverage.xml
             
     install36:
+        context: []  # no secrets needed
         executor: python36
         resource_class: small
         steps:
@@ -278,6 +288,7 @@ jobs:
                    grid2op.testinstall
                    
     install37:
+        context: []  # no secrets needed
         executor: python37
         resource_class: small
         steps:
@@ -308,7 +319,8 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    grid2op.testinstall
 
-    install38:               
+    install38:      
+        context: []  # no secrets needed         
         executor: python38
         resource_class: small
         steps:
@@ -354,7 +366,8 @@ jobs:
                    cd /tmp
                    grid2op.testinstall
 
-    legacy_lightsim_old_pp:               
+    legacy_lightsim_old_pp:    
+        context: []  # no secrets needed           
         executor: python38  # needs to be 38: whl of lightsim were not released for 3.10 at the time
         resource_class: small
         steps:
@@ -381,7 +394,8 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    python -m unittest grid2op/tests/test_basic_env_ls.py
 
-    legacy_lightsim:               
+    legacy_lightsim:  
+        context: []  # no secrets needed             
         executor: python38  # needs to be 38: whl of lightsim were not released for 3.10 at the time
         resource_class: small
         steps:
@@ -408,7 +422,8 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    python -m unittest grid2op/tests/test_basic_env_ls.py
 
-    test_chronix2grid:               
+    test_chronix2grid:     
+        context: []  # no secrets needed          
         executor: python310
         resource_class: small
         steps:
@@ -433,6 +448,7 @@ jobs:
                    python -m unittest grid2op/tests/fromChronix2grid.py
 
     install39:
+        context: []  # no secrets needed
         executor: python39
         resource_class: small
         steps:
@@ -458,6 +474,7 @@ jobs:
                    grid2op.testinstall
 
     install310:
+        context: []  # no secrets needed
         executor: python310
         resource_class: small
         steps:
@@ -492,6 +509,7 @@ jobs:
                    grid2op.testinstall
 
     install311:
+        context: []  # no secrets needed
         executor: python311
         resource_class: small
         steps:
@@ -524,7 +542,9 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    cd /tmp
                    grid2op.testinstall
+    
     install312:
+        context: []  # no secrets needed
         executor: python312
         resource_class: small
         steps:
@@ -557,7 +577,9 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    cd /tmp
                    grid2op.testinstall
+    
     install313:
+        context: []  # no secrets needed
         executor: python313
         resource_class: small
         steps:
