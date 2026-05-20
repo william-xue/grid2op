@@ -117,6 +117,9 @@ chronix2grid = [
     "ChroniX2Grid>=1.2.0.post1",
     "pypsa<0.25"  # otherwise does not work (need fix in chronix2grid)
     ]
+dev = [
+    "pre-commit"
+]
 
 [project.scripts]
 "grid2op.main" = "grid2op.command_line:main"
