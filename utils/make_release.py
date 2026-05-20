@@ -28,7 +28,7 @@ def start_subprocess_print(li, sleepbefore=2, cwd=None):
 
 def modify_and_push_docker(version,  # grid2op version
                            path,
-                           templateDockerFile_to_use="templateDockerFile",
+                           templateDockerFile_to_use="Dockerfile.template",
                            docker_versions=[],
                            docker_tags=[]):
     # Dockerfile
@@ -72,7 +72,7 @@ if __name__ == "__main__":
             "script \"update_version\": version should be formated as XX.YY.ZZ (eg 0.3.1). "
             "Please modify \"--version\" argument") from exc_
 
-    regex_version = "[0-9]+\.[0-9]+\.[0-9]+(.post[0-9]+){0,1}(.rc[0-9]+){0,1}(.pre[0-9]+){0,1}(.dev[0-9]+){0,1}"
+    regex_version = r"[0-9]+\.[0-9]+\.[0-9]+(.post[0-9]+){0,1}(.rc[0-9]+){0,1}(.pre[0-9]+){0,1}(.dev[0-9]+){0,1}"
     # TODO use the official regex !
     # see https://semver.org/ and https://regex101.com/r/Ly7O1x/3/
     # regex_version = r"^(?P<major>0|[1-9]\d*)\.(?P<minor>0|[1-9]\d*)\.(?P<patch>0|[1-9]\d*)(?:-(?P<prerelease>(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+(?P<buildmetadata>[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$"
@@ -173,7 +173,7 @@ if __name__ == "__main__":
         start_subprocess_print(["git", "add", docs_conf])
 
         # Dockerfile
-        template_dockerfile = os.path.join(path, "utils", "templateDockerFile")
+        template_dockerfile = os.path.join(path, "utils", "Dockerfile.template")
         dockerfile = os.path.join(path, "Dockerfile")
         with open(template_dockerfile, "r") as f:
             new_setup = f.read()
@@ -228,18 +228,18 @@ if __name__ == "__main__":
         sys.exit()
     # Wait for user to push changes
     pushed = input("Please push changes: 'git push && git push --tags' - then press any key")
-    # TODO refacto these, no need to have 3 times almost the same "templatedockerfile"
+    # TODO refacto these, no need to have 3 times almost the same "Dockerfile.template"
 
     # update docker for test version
     # TODO remove the "-e" in this docker file, and copy paste the data in data_test in the appropriate folder
     # that you can get with a python call
     modify_and_push_docker(version, path=path,
-                           templateDockerFile_to_use="templateDockerFile_test",
+                           templateDockerFile_to_use="Dockerfile.template.test",
                            docker_versions=["test"],
                            docker_tags=["--no-cache"])
     # update docker for "light"
     modify_and_push_docker(version, path=path,
-                           templateDockerFile_to_use="templateDockerFile_light",
+                           templateDockerFile_to_use="Dockerfile.template.light",
                            docker_versions=[f"{version}-light"],
                            docker_tags=["--no-cache"])
     # update version for competition and regular version
