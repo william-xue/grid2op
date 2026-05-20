@@ -123,11 +123,13 @@ celerybeat-schedule
 # pipenv
 Pipfile.lock
 
-# dotenv
+# dotenv, secrets etc.
 .env
 .env.*
 *.key
 *.pem
+*.p12
+*.pfx
 
 # virtualenv
 venv/

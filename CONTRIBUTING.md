@@ -20,6 +20,7 @@ request — improving this document is itself a valuable contribution.
 - [Reporting bugs and security issues](#reporting-bugs-and-security-issues)
 - [Code contribution workflow](#code-contribution-workflow)
 - [Developer Certificate of Origin (DCO)](#developer-certificate-of-origin-dco)
+- [Pre-commit hooks](#pre-commit-hooks)
 - [Code style](#code-style)
 - [Tests](#tests)
 - [Documentation](#documentation)
@@ -173,6 +174,70 @@ A DCO check runs automatically on every pull request. PRs with unsigned
 commits cannot be merged. If you forget to sign off, you can amend the
 last commit with `git commit --amend -s` or rewrite history with
 `git rebase --signoff <base>` for a series of commits.
+
+---
+
+## Pre-commit hooks
+
+Grid2Op uses [pre-commit](https://pre-commit.com/) to run security and style checks
+automatically before each commit. The most important hook is
+[`detect-secrets`](https://github.com/Yelp/detect-secrets), which prevents
+accidentally committing API keys, tokens, or passwords — a requirement under the
+project's [Secrets Management Policy](./SECRETS_MANAGEMENT.md).
+
+Setting up the hooks is a one-time step and takes about two minutes.
+
+### Installation
+
+```bash
+pip install pre-commit detect-secrets
+```
+
+### First-time setup
+
+Run this once after cloning (or after the hooks were first added to the repo):
+
+```bash
+# Install the git hooks into your local .git/ directory
+pre-commit install
+```
+
+### Normal workflow
+
+Once installed, the hooks run automatically on every `git commit`. You will see
+output like:
+
+```
+detect-secrets...............................................Passed
+```
+
+If a hook fails, the commit is blocked and the problem is described. Fix it, then
+`git add` and retry.
+
+To run all hooks manually without committing (useful before opening a PR):
+
+```bash
+pre-commit run --all-files
+```
+
+### Updating the baseline after a false positive
+
+If a new file triggers a `detect-secrets` false positive (e.g. a test fixture
+containing a dummy token string), update the baseline:
+
+```bash
+detect-secrets scan --baseline .secrets.baseline
+detect-secrets audit .secrets.baseline   # mark the new finding as a false positive
+git add .secrets.baseline
+git commit -s -m "chore: update secrets baseline"
+```
+
+### Skipping hooks in exceptional cases
+
+You can bypass hooks with `git commit --no-verify`, but **note that
+`detect-secrets` also runs in CI** — a skipped local check will still be caught
+on the pull request. Only skip if you have a specific, time-sensitive reason,
+and follow up with a proper fix.
 
 ---
 
