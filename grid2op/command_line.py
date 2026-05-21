@@ -59,6 +59,11 @@ def replay():
         warnings.warn(warn_msg.format(e))
 
 
+def check_release():
+    from grid2op.check_release import main as _main
+    sys.exit(_main(sys.argv[2:]))
+        
+        
 def testinstall():
     """
     Performs basic tests to make sure grid2op is properly installed and working.

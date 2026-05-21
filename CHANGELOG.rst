@@ -100,6 +100,14 @@ Native multi agents support:
 - add detachment
 - add change_bus / set_bus
 
+[1.12.5] - 2026-05-xx
+-------------------------
+- [ADDED] automatic release on pypi
+- [ADDED] a file 
+- [IMPROVED] clarifying the CONTRIBUTING.md document
+- [IMPROVED] added pre commit hooks to detect potential secret push on github
+- [IMPROVED] add a SECRETS_MANAGEMENTS.md file to explicitely detail how secret should be
+  handled by commiters
 
 [1.12.4] - 2026-04-28
 ----------------------

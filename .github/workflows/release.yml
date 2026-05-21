@@ -1,0 +1,87 @@
+name: Publish to PyPI
+on:
+  push:
+    tags:
+      - "v*"          # triggers on v1.12.3, v2.0.0, etc.
+permissions:
+  contents: read
+  id-token: write    # required for Sigstore / OIDC trusted publishing
+jobs:
+  build:
+    name: Build distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build
+        run: pip install build
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  sbom:
+    name: Generate SBOM
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Install package and SBOM tool
+        # Install the freshly built wheel so cyclonedx-bom captures its
+        # actual resolved dependencies, not just what is in the source tree.
+        run: |
+          pip install dist/*.whl
+          pip install cyclonedx-bom
+      - name: Generate SBOM (Python dependencies)
+        run: |
+          TAG=${GITHUB_REF_NAME}          # e.g. v1.12.3
+          PKG=${GITHUB_REPOSITORY##*/}    # e.g. grid2op
+          cyclonedx-py environment \
+            --output-format json \
+            --outfile "${PKG}-${TAG}-sbom.cdx.json"
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: "*-sbom.cdx.json"
+
+  publish:
+    name: Publish to PyPI
+    needs: [build, sbom]
+    runs-on: ubuntu-latest
+    environment: pypi   # must match the environment name from Step 2
+    permissions:
+      contents: write   # needed to attach assets to the GitHub Release
+      id-token: write   # needed for OIDC trusted publishing + Sigstore
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Download SBOM
+        uses: actions/download-artifact@v4
+        with:
+          name: sbom
+          path: sbom/
+      - name: Publish to PyPI (with Sigstore attestations)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true    # this is what triggers Sigstore signing
+      - name: Attach SBOM to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: sbom/*-sbom.cdx.json

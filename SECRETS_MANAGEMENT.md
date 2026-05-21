@@ -116,7 +116,7 @@ Consistent with the Grid2Op "Core" and "Examples" project structure:
 
 Contributors are encouraged to:
 
-- Use tools like [`detect-secrets`](https://github.com/Yelp/detect-secrets) or [`git-secrets`](https://github.com/awslabs/git-secrets) as a local pre-commit hook to catch accidental commits.
+- Use [`detect-secrets`](https://github.com/Yelp/detect-secrets) as a local pre-commit hook to catch accidental commits (see [`CONTRIBUTING.md`](./CONTRIBUTING.md) for setup instructions).
 - Store local development credentials in a `.env` file at the project root (never committed).
 - Use environment variable loading libraries (e.g., `python-dotenv`) rather than hard-coding values.
 
@@ -153,4 +153,3 @@ Proposed changes follow the standard pull request process, with approval from a 
 ---
 
 *For questions or to report a suspected exposure, contact the TSC via the project's [mailing list](https://lists.lfenergy.org/g/grid2op-discussion) or the [Discord server](https://discord.gg/cYsYrPT).*
-
