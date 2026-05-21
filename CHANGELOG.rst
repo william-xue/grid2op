@@ -102,6 +102,7 @@ Native multi agents support:
 
 [1.12.5] - 2026-05-xx
 -------------------------
+- [FIXED] some security quality issue spotted by codeQL (I/O function call with non totally checked user input)
 - [ADDED] automatic release on pypi
 - [ADDED] a file 
 - [IMPROVED] clarifying the CONTRIBUTING.md document
