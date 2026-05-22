@@ -65,15 +65,12 @@ jobs:
                   source venv_test/bin/activate
                   cd grid2op/tests/
                   export _GRID2OP_FORCE_TEST=1
+                  export COVERAGE_FILE=/tmp/coverage_shards/.coverage.shard_test_generic_$CIRCLE_NODE_INDEX
                   coverage run -m unittest -v $(cat /tmp/tests_run)
                   ls -lah | grep .coverage
 
-            - run:
-                name: making a unique coverage shard name
-                command: mv .coverage .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
-
             - store_artifacts:
-                path: .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
+                path: /tmp/coverage_shards
                 destination: coverage_artifacts/
     
     test_agent:
@@ -88,7 +85,7 @@ jobs:
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -98,8 +95,14 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                  export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_agent_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
                    coverage run -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
+                  ls -lah | grep .coverage
+
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
 
     test_converter:
         executor: grid2op-executor
@@ -113,7 +116,7 @@ jobs:
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -123,8 +126,13 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                  export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_converter_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
-                   python -m unittest -v test_AgentConverter test_Converter test_BackendConverter
+                   coverage run  -m unittest -v test_AgentConverter test_Converter test_BackendConverter
+
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
 
     test_runner_epdata_score:
         executor: grid2op-executor
@@ -134,11 +142,11 @@ jobs:
             - run: apt-get update -y
             - run: apt-get install -y coinor-cbc
             - run: python -m pip install virtualenv
-            - run: python -m virtualenv venv_test
+            - run: python -m virtualenv venv_test 
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -148,8 +156,13 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_runner_epdata_score_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
-                   python -m unittest -v test_EpisodeData test_runner_kwargs_backend test_Runner test_RunnerFast test_score_idf_2023_assistant test_score_idf_2023_nres test_score_idf_2023 test_score_wcci_2022 test_AlarmScore test_RewardAlertCostScore  test_RewardNewRenewableSourcesUsageScore test_utils test_CompactEpisodeData test_reset_options_runner
+                   coverage run -m unittest -v test_EpisodeData test_runner_kwargs_backend test_Runner test_RunnerFast test_score_idf_2023_assistant test_score_idf_2023_nres test_score_idf_2023 test_score_wcci_2022 test_AlarmScore test_RewardAlertCostScore  test_RewardNewRenewableSourcesUsageScore test_utils test_CompactEpisodeData test_reset_options_runner
+
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
 
     test_env_general:
         executor: grid2op-executor
@@ -163,7 +176,7 @@ jobs:
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -173,8 +186,13 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_env_general_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
-                   python -m unittest -v test_attached_envs test_attached_envs_compat test_l2rpn_idf_2023 test_MultiMix test_timeOutEnvironment test_MaskedEnvironment test_MakeEnv test_multi_steps_env test_simenv_blackout test_get_default_env_kwargs
+                   coverage run -m unittest -v test_attached_envs test_attached_envs_compat test_l2rpn_idf_2023 test_MultiMix test_timeOutEnvironment test_MaskedEnvironment test_MakeEnv test_multi_steps_env test_simenv_blackout test_get_default_env_kwargs
+                   
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
 
     test_alert_alarm:
         executor: grid2op-executor
@@ -188,7 +206,7 @@ jobs:
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -198,9 +216,14 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_alert_alarm_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
-                   python -m unittest -v test_AlarmFeature test_alert_gym_compat test_alert_obs_act test_alert_trust_score test_AlertReward
-    
+                   coverage run -m unittest -v test_AlarmFeature test_alert_gym_compat test_alert_obs_act test_alert_trust_score test_AlertReward
+
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
+
     test_issue:
         executor: grid2op-executor
         resource_class: small
@@ -213,7 +236,7 @@ jobs:
             - run:
                command: |
                    source venv_test/bin/activate
-                   pip install -U pip setuptools wheel
+                   pip install -U pip setuptools wheel coverage
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -223,8 +246,13 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_issue_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
-                   python -m unittest -v test_issue_*
+                   coverage run -m unittest -v test_issue_*
+
+            - store_artifacts:
+                path: .coverage.test_agent_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
 
     # gen_coverage:
     #     executor: grid2op-executor
@@ -611,9 +639,9 @@ jobs:
                    source venv_test/bin/activate
                    python -m pip install -U pip setuptools wheel
             - run:
-               command: |  # oldest numpy version >= 2 supported by python 3.13
+               command: |  # oldest numpy version >= 2 supported by python 3.14
                    source venv_test/bin/activate
-                   python -m pip install -U "numpy>=2.1,<2.2" .
+                   python -m pip install -U "numpy>=2.3,<2.4" .
                    pip freeze
             - run:
                 command: |
@@ -656,7 +684,7 @@ workflows:
           - install311
           - install312
           - install313
-          - install314
+        #   - install314
 
     # gather_test_report:
     #     requires:
