@@ -63,14 +63,15 @@ jobs:
                   cd grid2op/tests/
                   export _GRID2OP_FORCE_TEST=1
                   coverage run -m unittest -v $(cat /tmp/tests_run)
-                #   ls -lah | grep .coverage
-            # - run:
-            #     command: |
-            #       ls -lah /Grid2Op/grid2op/tests/.coverage.*
+                  ls -lah | grep .coverage
 
-            # - store_artifacts:
-            #     path: "/Grid2Op/grid2op/tests/test_Action.py"
-            #     destination: coverage_artifacts/
+            - run: 
+                - name: rename coverage files
+                - command: mv .coverage .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
+
+            - store_artifacts:
+                path: .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
+                destination: coverage_artifacts/
     
     test_agent:
         context: []  # no secrets needed
@@ -96,7 +97,7 @@ jobs:
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
                    cd grid2op/tests/
-                   python -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
+                   coverage -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
 
     test_converter:
         context: []  # no secrets needed
