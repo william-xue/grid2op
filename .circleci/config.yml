@@ -65,8 +65,7 @@ jobs:
                   coverage run -m unittest -v $(cat /tmp/tests_run)
                   ls -lah | grep .coverage
 
-            - run: 
-                - name: rename coverage files
+            - run:
                 - command: mv .coverage .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
 
             - store_artifacts:
