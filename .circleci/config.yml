@@ -57,6 +57,7 @@ jobs:
                   source venv_test/bin/activate
                   pip freeze
             - run: cat /tmp/tests_run
+
             - run:
                 command: |
                   source venv_test/bin/activate
@@ -66,7 +67,8 @@ jobs:
                   ls -lah | grep .coverage
 
             - run:
-                - command: mv .coverage .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
+                name: making a unique coverage shard name
+                command: mv .coverage .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
 
             - store_artifacts:
                 path: .coverage.shard_test_generic_$CIRCLE_NODE_INDEX
