@@ -637,43 +637,26 @@ workflows:
     version: 2.1
     test:
         jobs:
-          - test_generic:
-            context: []
-          - test_agent:
-            context: []
-          - test_converter:
-            context: []
-          - test_runner_epdata_score:
-            context: []
-          - test_env_general:
-            context: []
-          - test_alert_alarm:
-            context: []
-          - test_issue:
-            context: []
-          - legacy_lightsim_old_pp:
-            context: []
-          - legacy_lightsim:
-            context: []
-          - test_chronix2grid:
-            context: []
+          - test_generic
+          - test_agent
+          - test_converter
+          - test_runner_epdata_score
+          - test_env_general
+          - test_alert_alarm
+          - test_issue
+          - legacy_lightsim_old_pp
+          - legacy_lightsim
+          - test_chronix2grid
 
     install:
         jobs:
-          - install38:
-            context: []
-          - install39:
-            context: []
-          - install310:
-            context: []
-          - install311:
-            context: []
-          - install312:
-            context: []
-          - install313:
-            context: []
-          - install314:
-            context: []
+          - install38
+          - install39
+          - install310
+          - install311
+          - install312
+          - install313
+          - install314
 
     # gather_test_report:
     #     requires:
