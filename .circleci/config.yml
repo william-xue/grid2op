@@ -27,10 +27,12 @@ executors:
     python313:
         docker:
             - image: cimg/python:3.13
+    python314:
+        docker:
+            - image: cimg/python:3.14
 
 jobs:
     test_generic:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: medium+
         parallelism: 4
@@ -75,7 +77,6 @@ jobs:
                 destination: coverage_artifacts/
     
     test_agent:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -98,10 +99,9 @@ jobs:
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
                    cd grid2op/tests/
-                   coverage -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
+                   coverage run -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
 
     test_converter:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -127,7 +127,6 @@ jobs:
                    python -m unittest -v test_AgentConverter test_Converter test_BackendConverter
 
     test_runner_epdata_score:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -153,7 +152,6 @@ jobs:
                    python -m unittest -v test_EpisodeData test_runner_kwargs_backend test_Runner test_RunnerFast test_score_idf_2023_assistant test_score_idf_2023_nres test_score_idf_2023 test_score_wcci_2022 test_AlarmScore test_RewardAlertCostScore  test_RewardNewRenewableSourcesUsageScore test_utils test_CompactEpisodeData test_reset_options_runner
 
     test_env_general:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -179,7 +177,6 @@ jobs:
                    python -m unittest -v test_attached_envs test_attached_envs_compat test_l2rpn_idf_2023 test_MultiMix test_timeOutEnvironment test_MaskedEnvironment test_MakeEnv test_multi_steps_env test_simenv_blackout test_get_default_env_kwargs
 
     test_alert_alarm:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -205,7 +202,6 @@ jobs:
                    python -m unittest -v test_AlarmFeature test_alert_gym_compat test_alert_obs_act test_alert_trust_score test_AlertReward
     
     test_issue:
-        context: []  # no secrets needed
         executor: grid2op-executor
         resource_class: small
         steps:
@@ -230,35 +226,33 @@ jobs:
                    cd grid2op/tests/
                    python -m unittest -v test_issue_*
 
-    gen_coverage:
-        context: []  # no secrets needed
-        executor: grid2op-executor
-        resource_class: small
-        steps:
-            - checkout
-            - run: python -m pip install virtualenv
-            - run: python -m virtualenv venv_test
-            - run:
-               command: |
-                   source venv_test/bin/activate
-                   pip install -U pip setuptools wheel coverage
-            - run:
-               command: |
-                   source venv_test/bin/activate
-                   cd grid2op/tests/
-                   coverage combine ../../coverage_artifacts/ --keep
-                   coverage report -m -i
-                   coverage html -i
-                   coverage xml -i
-            - store_artifacts:
-                path: grid2op/tests/htmlcov
-                destination: htmlcov
-            - store_artifacts:
-                path: grid2op/tests/coverage.xml
-                destination: coverage.xml
+    # gen_coverage:
+    #     executor: grid2op-executor
+    #     resource_class: small
+    #     steps:
+    #         - checkout
+    #         - run: python -m pip install virtualenv
+    #         - run: python -m virtualenv venv_test
+    #         - run:
+    #            command: |
+    #                source venv_test/bin/activate
+    #                pip install -U pip setuptools wheel coverage
+    #         - run:
+    #            command: |
+    #                source venv_test/bin/activate
+    #                cd grid2op/tests/
+    #                coverage combine ../../coverage_artifacts/ --keep
+    #                coverage report -m -i
+    #                coverage html -i
+    #                coverage xml -i
+    #         - store_artifacts:
+    #             path: grid2op/tests/htmlcov
+    #             destination: htmlcov
+    #         - store_artifacts:
+    #             path: grid2op/tests/coverage.xml
+    #             destination: coverage.xml
             
     install36:
-        context: []  # no secrets needed
         executor: python36
         resource_class: small
         steps:
@@ -290,7 +284,6 @@ jobs:
                    grid2op.testinstall
                    
     install37:
-        context: []  # no secrets needed
         executor: python37
         resource_class: small
         steps:
@@ -321,8 +314,7 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    grid2op.testinstall
 
-    install38:      
-        context: []  # no secrets needed         
+    install38:           
         executor: python38
         resource_class: small
         steps:
@@ -368,8 +360,7 @@ jobs:
                    cd /tmp
                    grid2op.testinstall
 
-    legacy_lightsim_old_pp:    
-        context: []  # no secrets needed           
+    legacy_lightsim_old_pp:            
         executor: python38  # needs to be 38: whl of lightsim were not released for 3.10 at the time
         resource_class: small
         steps:
@@ -396,8 +387,7 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    python -m unittest grid2op/tests/test_basic_env_ls.py
 
-    legacy_lightsim:  
-        context: []  # no secrets needed             
+    legacy_lightsim:            
         executor: python38  # needs to be 38: whl of lightsim were not released for 3.10 at the time
         resource_class: small
         steps:
@@ -424,8 +414,7 @@ jobs:
                    export _GRID2OP_FORCE_TEST=1
                    python -m unittest grid2op/tests/test_basic_env_ls.py
 
-    test_chronix2grid:     
-        context: []  # no secrets needed          
+    test_chronix2grid:            
         executor: python310
         resource_class: small
         steps:
@@ -450,7 +439,6 @@ jobs:
                    python -m unittest grid2op/tests/fromChronix2grid.py
 
     install39:
-        context: []  # no secrets needed
         executor: python39
         resource_class: small
         steps:
@@ -476,7 +464,6 @@ jobs:
                    grid2op.testinstall
 
     install310:
-        context: []  # no secrets needed
         executor: python310
         resource_class: small
         steps:
@@ -511,7 +498,6 @@ jobs:
                    grid2op.testinstall
 
     install311:
-        context: []  # no secrets needed
         executor: python311
         resource_class: small
         steps:
@@ -546,7 +532,6 @@ jobs:
                    grid2op.testinstall
     
     install312:
-        context: []  # no secrets needed
         executor: python312
         resource_class: small
         steps:
@@ -581,8 +566,41 @@ jobs:
                    grid2op.testinstall
     
     install313:
-        context: []  # no secrets needed
         executor: python313
+        resource_class: small
+        steps:
+            - checkout
+            - run: python -m pip install virtualenv
+            - run: python -m virtualenv venv_test
+            - run:
+               command: |
+                   source venv_test/bin/activate
+                   python -m pip install -U pip setuptools wheel
+            - run:
+               command: |  # oldest numpy version >= 2 supported by python 3.13
+                   source venv_test/bin/activate
+                   python -m pip install -U "numpy>=2.1,<2.2" .
+                   pip freeze
+            - run:
+                command: |
+                   source venv_test/bin/activate
+                   export _GRID2OP_FORCE_TEST=1
+                   cd /tmp
+                   grid2op.testinstall
+            - run:
+               command: |  # most recent numpy version
+                   source venv_test/bin/activate
+                   python -m pip install -U numpy .
+                   pip freeze
+            - run:
+                command: |
+                   source venv_test/bin/activate
+                   export _GRID2OP_FORCE_TEST=1
+                   cd /tmp
+                   grid2op.testinstall
+
+    install314:
+        executor: python314
         resource_class: small
         steps:
             - checkout
@@ -619,25 +637,43 @@ workflows:
     version: 2.1
     test:
         jobs:
-          - test_generic
-          - test_agent
-          - test_converter
-          - test_runner_epdata_score
-          - test_env_general
-          - test_alert_alarm
-          - test_issue
-          - legacy_lightsim_old_pp
-          - legacy_lightsim
-          - test_chronix2grid
+          - test_generic:
+            context: []
+          - test_agent:
+            context: []
+          - test_converter:
+            context: []
+          - test_runner_epdata_score:
+            context: []
+          - test_env_general:
+            context: []
+          - test_alert_alarm:
+            context: []
+          - test_issue:
+            context: []
+          - legacy_lightsim_old_pp:
+            context: []
+          - legacy_lightsim:
+            context: []
+          - test_chronix2grid:
+            context: []
 
     install:
         jobs:
-          - install38
-          - install39
-          - install310
-          - install311
-          - install312
-          - install313
+          - install38:
+            context: []
+          - install39:
+            context: []
+          - install310:
+            context: []
+          - install311:
+            context: []
+          - install312:
+            context: []
+          - install313:
+            context: []
+          - install314:
+            context: []
 
     # gather_test_report:
     #     requires:
