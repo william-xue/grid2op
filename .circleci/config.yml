@@ -95,7 +95,7 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
-                  export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_agent_$CIRCLE_NODE_INDEX
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_agent_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
                    coverage run -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
                   ls -lah | grep .coverage
@@ -126,7 +126,7 @@ jobs:
                command: |
                    source venv_test/bin/activate
                    export _GRID2OP_FORCE_TEST=1
-                  export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_converter_$CIRCLE_NODE_INDEX
+                   export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_converter_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
                    coverage run  -m unittest -v test_AgentConverter test_Converter test_BackendConverter
 
