@@ -87,7 +87,7 @@ jobs:
                    source venv_test/bin/activate
                    pip install -U pip setuptools wheel coverage
             - run:
-                command: |
+               command: |
                   source venv_test/bin/activate
                   pip install -e .[test]
                   pip freeze
@@ -98,7 +98,7 @@ jobs:
                    export COVERAGE_FILE=/tmp/coverage_shards/.coverage.test_agent_$CIRCLE_NODE_INDEX
                    cd grid2op/tests/
                    coverage run -m unittest -v test_Agent test_AgentsFast test_recopowerlineperarea
-                  ls -lah | grep .coverage
+                   ls -lah | grep .coverage
 
             - store_artifacts:
                 path: .coverage.test_agent_$CIRCLE_NODE_INDEX
